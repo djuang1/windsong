@@ -556,7 +556,7 @@ html[data-lang="hi"] body {
 
 .site-footer {
   max-width: var(--page-max);
-  margin: 60px auto 0;
+  margin: 20px auto 0;
   padding: 28px 28px 36px;
   border-top: 1px solid var(--page-border);
 
@@ -1517,7 +1517,7 @@ html[data-lang="hi"] body {
 
 @media (min-width: 821px) {
   .cover > .site-footer.site-footer--index {
-    margin-top: 25px;
+    margin-top: 5px;
   }
 }
 
@@ -1821,6 +1821,12 @@ html[data-lang="hi"] body {
   /* Move the desktop documentary logo farther down */
   .page-film .film-layout > .tracks-page-logo {
     transform: translateY(130px);
+  }
+
+  /* The poster is absolutely positioned (via `.cover + .page .tracks-page-logo`)
+     and hangs below the layout, so reserve room for it above the trailer. */
+  .page-film .film-layout {
+    padding-bottom: 165px;
   }
 
 }
