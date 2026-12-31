@@ -1,180 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-
-        (function () {
-            var k = 'windsong-lang';
-            var t = localStorage.getItem(k);
-            if (t === 'hi' || t === 'en') {
-                document.documentElement.setAttribute('data-lang', t);
-                document.documentElement.setAttribute('lang', t === 'hi' ? 'hi' : 'en');
-            } else {
-                document.documentElement.setAttribute('data-lang', 'en');
-                document.documentElement.setAttribute('lang', 'en');
-            }
-        })();
+      (function () {
+        var lang = "en";
+        try {
+          if (localStorage.getItem("windsong-lang") === "hi") lang = "hi";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.lang = lang;
+      })();
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J59MNLBX5Y"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-J59MNLBX5Y"
+    ></script>
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-        gtag('config', 'G-J59MNLBX5Y');
+      gtag("config", "G-J59MNLBX5Y");
     </script>
 
-    <meta property="og:title" content="Windsong - Human Conditions" />
-    <meta property="og:image" content="https://windsong.music/images/windsong-logo-bold-rev.png" />
-    <meta property="og:description" content="A feature documentary detailing the recording sessions, song backstories, and interview footage will be released on Apple TV on January 18, 2027." />
-    <meta property="og:url" content="https://windsong.music" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Windsong" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Windsong - Human Conditions" />
+    <meta property="og:title" content="Windsong - Human Conditions">
+    <meta
+      property="og:image"
+      content="https://windsong.music/images/windsong-logo-bold-rev.png">
+    <meta
+      property="og:description"
+      content="A feature documentary detailing the recording sessions, song backstories, and interview footage will be released on Apple TV on January 18, 2027.">
+    <meta property="og:url" content="https://windsong.music">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Windsong">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Windsong - Human Conditions">
 
     <title>Windsong — Human Conditions</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-<section class="page cover">
-
-    <header class="site-header">
-        <nav class="site-nav" aria-label="Main navigation">
-
-            <div class="site-nav__controls">
-
-                <button
-                        type="button"
-                        class="lang-toggle"
-                        id="lang-toggle"
-                        aria-label="Switch to Hindi"
-                        title="Switch to Hindi"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <section class="page cover">
+      <header class="site-header">
+        <nav
+          class="site-nav"
+          data-i18n="aria.mainNavigation"
+          data-i18n-attr="aria-label"
+          aria-label="Main navigation"
+        >
+          <div class="site-nav__controls">
+            <button
+              type="button"
+              class="lang-toggle"
+              id="lang-toggle"
+              aria-label="Switch to Hindi"
+              title="Switch to Hindi"
+            >
+              <span
+                class="lang-toggle__flag lang-toggle__flag--en"
+                aria-hidden="true"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 19 10"
+                  width="18"
+                  height="10"
+                  focusable="false"
                 >
-                <span class="lang-toggle__flag lang-toggle__flag--en" aria-hidden="true">
-                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 10" width="18" height="10" focusable="false">
-          <rect width="19" height="10" fill="#b22234"/>
-          <path fill="#fff" d="M0 0.77h19V1.9H0zm0 2.26h19v1.13H0zm0 2.26h19v1.13H0zm0 2.26h19v1.13H0zm0 2.26h19V10H0z"/>
-          <rect width="7.6" height="5.38" fill="#3c3b6e"/>
-        </svg>
-                </span>
+                  <rect width="19" height="10" fill="#b22234" />
+                  <path
+                    fill="#fff"
+                    d="M0 0.77h19V1.9H0zm0 2.26h19v1.13H0zm0 2.26h19v1.13H0zm0 2.26h19v1.13H0zm0 2.26h19V10H0z"
+                  />
+                  <rect width="7.6" height="5.38" fill="#3c3b6e" />
+                </svg>
+              </span>
 
-                    <span class="lang-toggle__flag lang-toggle__flag--hi" aria-hidden="true">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 6" width="18" height="12" focusable="false">
-          <rect width="9" height="2" fill="#FF9933"/>
-          <rect y="2" width="9" height="2" fill="#fff"/>
-          <rect y="4" width="9" height="2" fill="#138808"/>
-          <circle cx="4.5" cy="3" r="0.55" fill="none" stroke="#000080" stroke-width="0.08"/>
-          <g stroke="#000080" stroke-width="0.06" fill="none">
-            <path d="M4.5 2.45v1.1M4.05 3h0.9M4.2 2.6l0.6 0.8M4.8 2.6l-0.6 0.8M4.2 3.4l0.6-0.8M4.8 3.4l-0.6-0.8"/>
-          </g>
-        </svg>
-                </span>
-                </button>
-
-                <button
-                        type="button"
-                        class="menu-toggle"
-                        id="menu-toggle"
-                        aria-expanded="false"
-                        aria-controls="site-nav-links"
-                        aria-label="Open navigation"
+              <span
+                class="lang-toggle__flag lang-toggle__flag--hi"
+                aria-hidden="true"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 9 6"
+                  width="18"
+                  height="12"
+                  focusable="false"
                 >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                  <rect width="9" height="2" fill="#FF9933" />
+                  <rect y="2" width="9" height="2" fill="#fff" />
+                  <rect y="4" width="9" height="2" fill="#138808" />
+                  <circle
+                    cx="4.5"
+                    cy="3"
+                    r="0.55"
+                    fill="none"
+                    stroke="#000080"
+                    stroke-width="0.08"
+                  />
+                  <g stroke="#000080" stroke-width="0.06" fill="none">
+                    <path
+                      d="M4.5 2.45v1.1M4.05 3h0.9M4.2 2.6l0.6 0.8M4.8 2.6l-0.6 0.8M4.2 3.4l0.6-0.8M4.8 3.4l-0.6-0.8"
+                    />
+                  </g>
+                </svg>
+              </span>
+            </button>
 
-            </div>
-
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menu-toggle"
+              aria-expanded="false"
+              aria-controls="site-nav-links"
+              aria-label="Open navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </nav>
-    </header>
+      </header>
 
-    <!-- Page 1: Cover -->
-    <a class="cover-logo" href="https://www.instagram.com/windsong.live/" target="_blank" rel="noopener noreferrer" data-i18n="aria.windsongInstagram" data-i18n-attr="aria-label" aria-label="Windsong on Instagram">
-        <img src="images/windsong-banner.png" alt="" width="1600" height="692" />
-    </a>
-    <div class="cover-nav">
+      <a
+        class="cover-logo"
+        href="https://www.instagram.com/windsong.live/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="aria.windsongInstagram"
+        data-i18n-attr="aria-label"
+        aria-label="Windsong on Instagram"
+      >
+        <img
+          src="images/windsong-banner.png"
+          alt=""
+          width="1600"
+          height="692">
+      </a>
+      <div class="cover-nav">
         <div class="site-nav__links" id="site-nav-links">
-            <a href="index.html">home</a>
-            <a href="band.html">bios</a>
-            <a href="songs.html">music</a>
-            <a href="documentary.html">film</a>
-            <a href="press.html" data-i18n="nav.press">press</a>
+          <a href="index.html" data-i18n="nav.home">home</a>
+          <a href="band.html" data-i18n="nav.bios">bios</a>
+          <a href="songs.html" data-i18n="nav.music">music</a>
+          <a href="documentary.html" data-i18n="nav.film">film</a>
+          <a href="press.html" data-i18n="nav.press">press</a>
         </div>
         <div class="cover-social">
-            <a class="cover-social__link" href="https://open.spotify.com/album/7464u61PqAMheNUKKVJEBP?si=svXfRjEfQx6AJzKR78uPIQ&amp;utm_source=copy-link" target="_blank" rel="noopener noreferrer" data-i18n="aria.spotify" data-i18n-attr="aria-label" aria-label="Windsong on Spotify">
-                <img src="images/spotify.png" alt="" width="70" height="70" decoding="async" />
-            </a>
-            <a class="cover-social__link" href="https://music.apple.com/us/album/human-conditions/6836206193" target="_blank" rel="noopener noreferrer" data-i18n="aria.appleMusic" data-i18n-attr="aria-label" aria-label="Windsong on Apple Music">
-                <img src="images/apple.png" alt="" width="70" height="70" decoding="async" />
-            </a>
-            <a class="cover-social__link" href="https://www.instagram.com/windsong.live/" target="_blank" rel="noopener noreferrer" data-i18n="aria.windsongInstagram" data-i18n-attr="aria-label" aria-label="Windsong on Instagram">
-                <img src="images/instagram.png" alt="" width="70" height="70" decoding="async" />
-            </a>
+          <a
+            class="cover-social__link"
+            href="https://open.spotify.com/album/7464u61PqAMheNUKKVJEBP?si=svXfRjEfQx6AJzKR78uPIQ&amp;utm_source=copy-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="aria.spotify"
+            data-i18n-attr="aria-label"
+            aria-label="Windsong on Spotify"
+          >
+            <img
+              src="images/spotify.png"
+              alt=""
+              width="70"
+              height="70"
+              decoding="async">
+          </a>
+          <a
+            class="cover-social__link"
+            href="https://music.apple.com/us/album/human-conditions/6836206193"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="aria.appleMusic"
+            data-i18n-attr="aria-label"
+            aria-label="Windsong on Apple Music"
+          >
+            <img
+              src="images/apple.png"
+              alt=""
+              width="70"
+              height="70"
+              decoding="async">
+          </a>
+          <a
+            class="cover-social__link"
+            href="https://www.instagram.com/windsong.live/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="aria.windsongInstagram"
+            data-i18n-attr="aria-label"
+            aria-label="Windsong on Instagram"
+          >
+            <img
+              src="images/instagram.png"
+              alt=""
+              width="70"
+              height="70"
+              decoding="async">
+          </a>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<!-- Page 5: Documentary film -->
-<section class="page page-film">
-    <div class="tracks-page-logo">
-            <a href="https://vimeo.com/1218974284/4535419d74" target="_blank" rel="noopener noreferrer" data-i18n="aria.windsongTrailer" data-i18n-attr="aria-label" aria-label="Watch the Windsong trailer">
-                <img src="images/windsong-movie-poster.jpg" data-i18n="alt.moviePoster" data-i18n-attr="alt" alt="Windsong documentary movie poster" width="1080" height="1800" decoding="async" />
-            </a>
-            </div>
-        <!-- Trailer -->
-        <div class="cover-video">
-            <div class="cover-video__frame">
-                <iframe
-                        src="https://player.vimeo.com/video/1218974284?h=4535419d74&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;playsinline=1"
-                        frameborder="0"
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        title="Windsong Trailer"
-                ></iframe>
-            </div>
+    <section class="page page-film">
+      <div class="tracks-page-logo">
+        <a
+          href="https://vimeo.com/1218974284/4535419d74"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="aria.windsongTrailer"
+          data-i18n-attr="aria-label"
+          aria-label="Watch the Windsong trailer"
+        >
+          <img
+            src="images/windsong-movie-poster.jpg"
+            data-i18n="alt.moviePoster"
+            data-i18n-attr="alt"
+            alt="Windsong documentary movie poster"
+            width="1080"
+            height="1800"
+            decoding="async">
+        </a>
+      </div>
+
+      <div class="cover-video">
+        <div class="cover-video__frame">
+          <iframe
+            src="https://player.vimeo.com/video/1218974284?h=4535419d74&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;playsinline=1"
+            allow="
+              autoplay;
+              fullscreen;
+              picture-in-picture;
+              clipboard-write;
+              encrypted-media;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            data-i18n="trailer.title"
+            data-i18n-attr="title"
+            title="Windsong Trailer"
+          ></iframe>
         </div>
+      </div>
 
-<!--        <hr class="section-rule" />--->
-
-        <div class="film-layout">
+      <div class="film-layout">
         <div class="film-copy">
-            <p data-i18n="film.intro">A feature documentary detailing the recording sessions, song backstories, and interview footage will be out on Apple TV on January 18. The film was produced by Joseph Garner (Joker, Joker 2) and directed by Meliek Gaynor.</p>
-            <hr class="film-divider" />
-            <p class="logline" data-i18n="film.logline"><em>Logline</em>: Two addicts meet in treatment, start writing music together, and record an album to explore the roots of pain and healing.</p>
-            <div class="film-photo">
-                <img src="images/filmmaker-dog.jpg" data-i18n="alt.filmmakerDog" data-i18n-attr="alt" alt="Filmmaker with dog during recording sessions" />
-            </div>
-            <img class="film-photo__henna"
-                 src="images/Uday_Henna.jpg"
-                 alt="Uday with henna" />
+          <p data-i18n="film.intro">
+            A feature documentary detailing the recording sessions, song
+            backstories, and interview footage will be out on Apple TV on
+            January 18. The film was produced by Joseph Garner (Joker, Joker 2)
+            and directed by Meliek Gaynor.
+          </p>
+          <hr class="film-divider">
+          <p class="logline" data-i18n="film.logline">
+            <em>Logline</em>: Two addicts meet in treatment, start writing music
+            together, and record an album to explore the roots of pain and
+            healing.
+          </p>
+          <div class="film-photo">
+            <img
+              src="images/filmmaker-dog.jpg"
+              data-i18n="alt.filmmakerDog"
+              data-i18n-attr="alt"
+              alt="Filmmaker with dog during recording sessions">
+          </div>
+          <img
+            class="film-photo__henna"
+            src="images/Uday_Henna.jpg"
+            data-i18n="alt.udayHenna"
+            data-i18n-attr="alt"
+            alt="Uday with henna">
         </div>
-            <div class="tracks-page-logo">
-                <a href="https://vimeo.com/1218974284/4535419d74" target="_blank" rel="noopener noreferrer" data-i18n="aria.windsongTrailer" data-i18n-attr="aria-label" aria-label="Watch the Windsong trailer">
-                    <img src="images/windsong-movie-poster.jpg" data-i18n="alt.moviePoster" data-i18n-attr="alt" alt="Windsong documentary movie poster" width="1080" height="1800" decoding="async" />
-                </a>
-            </div>
-    </div>
-</section>
-<script src="https://player.vimeo.com/api/player.js"></script>
-<script src="i18n.js" defer></script>
-<footer class="site-footer site-footer--documentary">
-    <div>©2026 Windsong Music LLC. All rights reserved</div>
-    <a href="mailto:uday@windsong.music">uday@windsong.music</a>
-    <a class="site-footer__album" href="https://open.spotify.com/album/7464u61PqAMheNUKKVJEBP?si=svXfRjEfQx6AJzKR78uPIQ&amp;utm_source=copy-link" target="_blank" rel="noopener noreferrer" data-i18n="aria.humanConditionsSpotify" data-i18n-attr="aria-label" aria-label="Human Conditions on Spotify">
-        <img src="images/human-conditions-original-thumbnail.png" alt="Windsong — Human Conditions, original black album cover" width="96" height="96" loading="lazy" decoding="async" />
-    </a>
-</footer>
-</body>
+        <div class="tracks-page-logo">
+          <a
+            href="https://vimeo.com/1218974284/4535419d74"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="aria.windsongTrailer"
+            data-i18n-attr="aria-label"
+            aria-label="Watch the Windsong trailer"
+          >
+            <img
+              src="images/windsong-movie-poster.jpg"
+              data-i18n="alt.moviePoster"
+              data-i18n-attr="alt"
+              alt="Windsong documentary movie poster"
+              width="1080"
+              height="1800"
+              decoding="async">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <script src="i18n.js" defer></script>
+    <footer class="site-footer site-footer--documentary">
+      <div data-i18n="footer.copyright">
+        ©2026 Windsong Music LLC. All rights reserved
+      </div>
+      <a href="mailto:uday@windsong.music">uday@windsong.music</a>
+      <a
+        class="site-footer__album"
+        href="https://open.spotify.com/album/7464u61PqAMheNUKKVJEBP?si=svXfRjEfQx6AJzKR78uPIQ&amp;utm_source=copy-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n="aria.humanConditionsSpotify"
+        data-i18n-attr="aria-label"
+        aria-label="Human Conditions on Spotify"
+      >
+        <img
+          src="images/human-conditions-original-thumbnail.png"
+          data-i18n="alt.originalAlbum"
+          data-i18n-attr="alt"
+          alt="Windsong — Human Conditions, original black album cover"
+          width="96"
+          height="96"
+          loading="lazy"
+          decoding="async">
+      </a>
+    </footer>
+  </body>
 </html>
